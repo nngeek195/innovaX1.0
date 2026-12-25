@@ -10,6 +10,7 @@ import 'react-datepicker/dist/react-datepicker.css';
 import { extractAmbassadorsFromCSV, type ParsedAmbassador } from '@/lib/csv';
 import { exportToExcel, exportToPDF } from '@/lib/export';
 import { judgeCategoryLabel, judgeDisplayName, judgeInstitution, type JudgeProfile, type JudgeStatus } from '@/lib/judges';
+import JudgeBoardLeaderboard from '@/app/components/JudgeBoardLeaderboard';
 
 export default function AdminDashboard() {
   const router = useRouter();
@@ -1558,6 +1559,15 @@ export default function AdminDashboard() {
                   </p>
                 )}
               </div>
+
+              {/* ── Phase 1 leaderboard per judge group → Round 2 selection ── */}
+              <JudgeBoardLeaderboard
+                confirmedJudges={confirmedJudges}
+                allUsers={allUsers}
+                onToggleRound2={toggleRound2}
+                onSendRound2Emails={() => handleSendEmails(1)}
+                onRefresh={fetchUsers}
+              />
             </div>
           );
         })()}
